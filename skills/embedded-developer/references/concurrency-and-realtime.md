@@ -8,6 +8,7 @@ Read for scheduler design, ISR changes, shared state, DMA, watchdog, or timing f
 - `volatile` conveys observable access for MMIO and certain ISR-visible flags but **does not guarantee atomicity, mutual exclusion, or cross-core memory ordering**. Confirm compiler, architecture, C/C++ memory model, and RTOS guarantees. For Cortex-M bare-metal interrupt sharing, check whether aligned native-size operations are atomic on the exact core; protect compound read-modify-write sequences.
 - For DMA, document CPU/device handoff, alignment, accessible memory regions, cache line sharing, clean/invalidate direction, completion barriers and lifetime. Check silicon-specific cache/MPU rules; never insert cache-maintenance calls blindly.
 - Define queue size, throughput assumptions, overflow/drop strategy, producer wake behavior, and recovery from full/empty/late consumers.
+- Keep FreeRTOS queue and queue-set handles correctly typed and distinct. FreeRTOS V11.3.3 validates the queue-set handle and item size in `xQueueSelectFromSet`. Where applicable, use a kernel with the fix or a vendor backport.
 
 ## ISR and task behavior
 

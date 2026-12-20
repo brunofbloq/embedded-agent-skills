@@ -13,11 +13,13 @@ Renode monitor `include @path/to/board.resc` configures a script; `start @path/t
 
 ## Minimal verified-style Robot monitor smoke test
 
+Renode 1.17.1+ requires the .NET 10 runtime. The legacy `Setup`, `Teardown` and `Test Teardown` keywords are deprecated; use the Renode-prefixed keywords below.
+
 ```robotframework
 *** Settings ***
-Suite Setup       Setup
-Suite Teardown    Teardown
-Test Teardown     Test Teardown
+Suite Setup       Renode Suite Setup
+Suite Teardown    Renode Suite Teardown
+Test Teardown     Renode Test Teardown
 Resource          ${RENODEKEYWORDS}
 
 *** Test Cases ***

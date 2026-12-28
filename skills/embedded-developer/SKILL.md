@@ -49,3 +49,5 @@ start another QA cycle or identical retry. Honor owner cancellation/cost-stop.
 - Linux kernel/device-tree/BSP implementation: [embedded-linux.md](references/embedded-linux.md).
 
 For repeated board work, optionally copy [project-profile.template.md](assets/project-profile.template.md) into the firmware repo and populate it from verified sources. Keep each response short and evidence-based.
+
+**Optional PKR:** If core references are insufficient for a specific technical question, use [upstream-knowledge.md](references/upstream-knowledge.md). Retrieve only task-relevant Markdown evidence; keep the core workflow and obligations unchanged.

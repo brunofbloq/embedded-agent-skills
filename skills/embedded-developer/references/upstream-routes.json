@@ -1,0 +1,789 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "id": "f411-clock-usb",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "4ca3f0ff860e8b31a3333afd92ea0c22ef43889b",
+      "path": "skills/stm32/stm32f411-blackpill/reference/board-hardware.md",
+      "targets": [
+        "stm32f411 black pill",
+        "stm32f411ceu6 black pill",
+        "stm32f411-blackpill",
+        "weact black pill f411"
+      ],
+      "topics": [
+        "clock",
+        "pll"
+      ],
+      "headings": [
+        "The working clock tree",
+        "Why 96 MHz and not 100",
+        "Flash wait states"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "f411-bringup",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "4b24f1dce98683cada8aae047a7e79409d30ec29",
+      "path": "skills/stm32/stm32f411-blackpill/SKILL.md",
+      "targets": [
+        "stm32f411 black pill",
+        "stm32f411ceu6 black pill",
+        "stm32f411-blackpill",
+        "weact black pill f411"
+      ],
+      "topics": [
+        "bring up",
+        "startup",
+        "gpio",
+        "adc",
+        "rtc",
+        "dfu",
+        "platformio"
+      ],
+      "headings": [
+        "Rules that prevent the expensive mistakes"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "pico-bringup",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "e5a6ef613a61d158cb74dadd9779101afa35f5e8",
+      "path": "skills/rp2/rp2040-pico/SKILL.md",
+      "targets": [
+        "raspberry pi pico",
+        "rp2040 pico",
+        "rp2040-pico",
+        "pico h"
+      ],
+      "topics": [
+        "bring up",
+        "startup",
+        "platformio"
+      ],
+      "headings": [
+        "Orientation"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "h750-bringup",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "03f3401ab4760f94097206da4e8b9b16b82525ee",
+      "path": "skills/stm32/stm32h750-weact/SKILL.md",
+      "targets": [
+        "weact stm32h750",
+        "stm32h750 weact",
+        "stm32h750-weact",
+        "ministm32h7xx"
+      ],
+      "topics": [
+        "bring up",
+        "startup",
+        "platformio"
+      ],
+      "headings": [
+        "Orientation"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "esp32-pin-reservations",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "22dbb76b5dd7228ba00bbe53fe6957860ee4e204",
+      "path": "references/platforms/esp32-pins.md",
+      "targets": [
+        "esp32",
+        "esp32 classic",
+        "esp32 wroom",
+        "esp32 devkit"
+      ],
+      "topics": [
+        "pin",
+        "pins",
+        "gpio",
+        "strapping",
+        "flash",
+        "psram",
+        "adc"
+      ],
+      "headings": [
+        "Flash and PSRAM Reservations",
+        "ADC2 (UNAVAILABLE When WiFi Active)"
+      ],
+      "note": "Classic ESP32 only; verify exact module, board and ESP-IDF version."
+    },
+    {
+      "id": "isr-patterns",
+      "monitor": "rovinax-embedded",
+      "repo": "rovinax/embedded-skills",
+      "commit": "022ce31b469b1a1d0c1261c2c8d0f3e07b2c0bbc",
+      "blob": "eea2a0ade8a1eb5f99d34830fac34e73b8ce7633",
+      "path": "skills/embedded-isr-design/SKILL.md",
+      "targets": [
+        "*"
+      ],
+      "topics": [
+        "isr",
+        "interrupt",
+        "dma",
+        "fromisr"
+      ],
+      "headings": [
+        "ISR Responsibility Boundary",
+        "DMA Co-Design",
+        "RTOS Integration Rules"
+      ],
+      "note": "Verify interrupt priority and latency against target/RTOS, not universal constraints."
+    },
+    {
+      "id": "driver-implementation",
+      "monitor": "rovinax-embedded",
+      "repo": "rovinax/embedded-skills",
+      "commit": "022ce31b469b1a1d0c1261c2c8d0f3e07b2c0bbc",
+      "blob": "5c2470718770bf5687112e707d77c01c9a1f98fa",
+      "path": "skills/embedded-driver-design/SKILL.md",
+      "targets": [
+        "*"
+      ],
+      "topics": [
+        "driver design",
+        "bus abstraction",
+        "driver error",
+        "driver initialization"
+      ],
+      "headings": [
+        "Device Context Rules",
+        "Initialization Rules",
+        "Error Handling Rules"
+      ],
+      "note": "Do not impose upstream folder layout or replace local API."
+    },
+    {
+      "id": "rtos-ipc",
+      "monitor": "rovinax-embedded",
+      "repo": "rovinax/embedded-skills",
+      "commit": "022ce31b469b1a1d0c1261c2c8d0f3e07b2c0bbc",
+      "blob": "e66717e6bb691387640ebdc28e8f44b8500f7be4",
+      "path": "skills/embedded-rtos-design/SKILL.md",
+      "targets": [
+        "*"
+      ],
+      "topics": [
+        "rtos",
+        "queue",
+        "mutex",
+        "ipc",
+        "scheduling"
+      ],
+      "headings": [
+        "Inter-Task Communication Rules",
+        "ISR Cooperation Rules"
+      ],
+      "note": "Verify APIs and timing against project RTOS/version."
+    },
+    {
+      "id": "f411-usb",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "4ca3f0ff860e8b31a3333afd92ea0c22ef43889b",
+      "path": "skills/stm32/stm32f411-blackpill/reference/board-hardware.md",
+      "targets": [
+        "stm32f411 black pill",
+        "stm32f411ceu6 black pill",
+        "stm32f411-blackpill",
+        "weact black pill f411"
+      ],
+      "topics": [
+        "usb",
+        "cdc"
+      ],
+      "headings": [
+        "Why 96 MHz and not 100",
+        "14.3 USB CDC — the only serial port this board has",
+        "14.5 The USB device stack has to be vendored"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "pico-pio",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "5ec78038229aea080b91a743919bff03cfe20bfa",
+      "path": "skills/rp2/rp2040-pico/reference/board-hardware.md",
+      "targets": [
+        "raspberry pi pico",
+        "rp2040 pico",
+        "rp2040-pico",
+        "pico h"
+      ],
+      "topics": [
+        "pio"
+      ],
+      "headings": [
+        "8.7 PIO"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "pico-adc",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "5ec78038229aea080b91a743919bff03cfe20bfa",
+      "path": "skills/rp2/rp2040-pico/reference/board-hardware.md",
+      "targets": [
+        "raspberry pi pico",
+        "rp2040 pico",
+        "rp2040-pico",
+        "pico h"
+      ],
+      "topics": [
+        "adc",
+        "analog"
+      ],
+      "headings": [
+        "8.2 ADC"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "pico-pwm",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "5ec78038229aea080b91a743919bff03cfe20bfa",
+      "path": "skills/rp2/rp2040-pico/reference/board-hardware.md",
+      "targets": [
+        "raspberry pi pico",
+        "rp2040 pico",
+        "rp2040-pico",
+        "pico h"
+      ],
+      "topics": [
+        "pwm"
+      ],
+      "headings": [
+        "8.3 PWM"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "pico-bus",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "5ec78038229aea080b91a743919bff03cfe20bfa",
+      "path": "skills/rp2/rp2040-pico/reference/board-hardware.md",
+      "targets": [
+        "raspberry pi pico",
+        "rp2040 pico",
+        "rp2040-pico",
+        "pico h"
+      ],
+      "topics": [
+        "i2c",
+        "spi"
+      ],
+      "headings": [
+        "8.4 I2C / SPI"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "pico-usb",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "5ec78038229aea080b91a743919bff03cfe20bfa",
+      "path": "skills/rp2/rp2040-pico/reference/board-hardware.md",
+      "targets": [
+        "raspberry pi pico",
+        "rp2040 pico",
+        "rp2040-pico",
+        "pico h"
+      ],
+      "topics": [
+        "usb",
+        "cdc"
+      ],
+      "headings": [
+        "8.1 USB CDC serial"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "pico-clock",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "5ec78038229aea080b91a743919bff03cfe20bfa",
+      "path": "skills/rp2/rp2040-pico/reference/board-hardware.md",
+      "targets": [
+        "raspberry pi pico",
+        "rp2040 pico",
+        "rp2040-pico",
+        "pico h"
+      ],
+      "topics": [
+        "clock"
+      ],
+      "headings": [
+        "4. Clock sources"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "pico-gpio",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "5ec78038229aea080b91a743919bff03cfe20bfa",
+      "path": "skills/rp2/rp2040-pico/reference/board-hardware.md",
+      "targets": [
+        "raspberry pi pico",
+        "rp2040 pico",
+        "rp2040-pico",
+        "pico h"
+      ],
+      "topics": [
+        "gpio",
+        "pin"
+      ],
+      "headings": [
+        "2.3 GPIOs that exist in code but not on the header"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "h750-cache",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "0763f787387bda642ed12836aa32b6ca4bd7d249",
+      "path": "skills/stm32/stm32h750-weact/reference/board-hardware.md",
+      "targets": [
+        "weact stm32h750",
+        "stm32h750 weact",
+        "stm32h750-weact",
+        "ministm32h7xx"
+      ],
+      "topics": [
+        "dma",
+        "cache"
+      ],
+      "headings": [
+        "15.1 D-cache and DMA do not agree by default",
+        "15.2 Which RAM to use for what"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "h750-lcd",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "0763f787387bda642ed12836aa32b6ca4bd7d249",
+      "path": "skills/stm32/stm32h750-weact/reference/board-hardware.md",
+      "targets": [
+        "weact stm32h750",
+        "stm32h750 weact",
+        "stm32h750-weact",
+        "ministm32h7xx"
+      ],
+      "topics": [
+        "lcd",
+        "display"
+      ],
+      "headings": [
+        "14.2 LCD bus: SPI4 half-duplex",
+        "14.4 Making the ST7735 fast — the trap in every stock driver"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "h750-clock",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "0763f787387bda642ed12836aa32b6ca4bd7d249",
+      "path": "skills/stm32/stm32h750-weact/reference/board-hardware.md",
+      "targets": [
+        "weact stm32h750",
+        "stm32h750 weact",
+        "stm32h750-weact",
+        "ministm32h7xx"
+      ],
+      "topics": [
+        "clock",
+        "pll"
+      ],
+      "headings": [
+        "13.2 Clock configuration (verified on this board)",
+        "13.3 Clock frequencies you will need to quote"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "h750-usb",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "0763f787387bda642ed12836aa32b6ca4bd7d249",
+      "path": "skills/stm32/stm32h750-weact/reference/board-hardware.md",
+      "targets": [
+        "weact stm32h750",
+        "stm32h750 weact",
+        "stm32h750-weact",
+        "ministm32h7xx"
+      ],
+      "topics": [
+        "usb",
+        "cdc"
+      ],
+      "headings": [
+        "14.6 USB CDC over the same Type-C cable"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "esp32-s3-memory",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "33420a940887a3413f5175fa380d9ddb206f2e23",
+      "path": "references/esp32-s3/specs.md",
+      "targets": [
+        "esp32-s3",
+        "esp32s3",
+        "esp32-s3-wroom-1-n8r8",
+        "esp32-s3-wroom-1-n16r8"
+      ],
+      "topics": [
+        "gpio",
+        "pin",
+        "pins",
+        "flash",
+        "psram",
+        "strapping",
+        "adc"
+      ],
+      "headings": [
+        "4. Hardware Safety & Constraints"
+      ],
+      "note": "Check exact S3 memory wiring, exposure and eFuses; never assume quad memory makes a pin usable."
+    },
+    {
+      "id": "esp32-c3-adc",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "afa0c6398e18d63aa238d0e6756e4be5cac5ad3a",
+      "path": "references/esp32-c3/specs.md",
+      "targets": [
+        "esp32-c3",
+        "esp32c3"
+      ],
+      "topics": [
+        "adc",
+        "adc2",
+        "analog input",
+        "gpio",
+        "pin",
+        "pins",
+        "strapping"
+      ],
+      "headings": [
+        "4. Hardware Safety & Constraints"
+      ],
+      "note": "ADC-183 and ADC2 oneshot restrictions are revision/SDK dependent; use official errata and current target docs."
+    },
+    {
+      "id": "esp32-c5-constraints",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "48ec75359dab292a1883bb5a144b921ba8a9e620",
+      "path": "references/esp32-c5/specs.md",
+      "targets": [
+        "esp32-c5",
+        "esp32c5"
+      ],
+      "topics": [
+        "gpio",
+        "pin",
+        "pins",
+        "adc",
+        "flash",
+        "psram",
+        "strapping"
+      ],
+      "headings": [
+        "4. Hardware Safety & Constraints"
+      ],
+      "note": "SoC-level candidate constraints only; verify exact package, module schematic, silicon errata and installed SDK."
+    },
+    {
+      "id": "esp32-c61-constraints",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "95c3da8e1fa4de89bf8d6754a44cf9472e6c9eb3",
+      "path": "references/esp32-c61/specs.md",
+      "targets": [
+        "esp32-c61",
+        "esp32c61"
+      ],
+      "topics": [
+        "gpio",
+        "pin",
+        "pins",
+        "adc",
+        "flash",
+        "psram",
+        "strapping"
+      ],
+      "headings": [
+        "4. Hardware Safety & Constraints"
+      ],
+      "note": "SoC-level candidate constraints only; verify exact package, module schematic, silicon errata and installed SDK."
+    },
+    {
+      "id": "esp32-h4-constraints",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "8e980f5e8b004a0656256dbea7a109b7c1c4f74d",
+      "path": "references/esp32-h4/specs.md",
+      "targets": [
+        "esp32-h4",
+        "esp32h4"
+      ],
+      "topics": [
+        "gpio",
+        "pin",
+        "pins",
+        "adc",
+        "flash",
+        "psram",
+        "strapping"
+      ],
+      "headings": [
+        "4. Hardware Safety & Constraints"
+      ],
+      "note": "SoC-level candidate constraints only; verify exact package, module schematic, silicon errata and installed SDK."
+    },
+    {
+      "id": "esp32-idf-migration",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "10070e6db9a1567cc689d40ed6e60d5c46816173",
+      "path": "references/frameworks-and-ecosystem.md",
+      "targets": [
+        "esp32",
+        "esp32 classic",
+        "esp32 wroom",
+        "esp32 devkit",
+        "esp32 family",
+        "esp32-s2",
+        "esp32s2",
+        "esp32-s3",
+        "esp32s3",
+        "esp32-c2",
+        "esp32c2",
+        "esp32-c3",
+        "esp32c3",
+        "esp32-c5",
+        "esp32c5",
+        "esp32-c6",
+        "esp32c6",
+        "esp32-c61",
+        "esp32c61",
+        "esp32-h2",
+        "esp32h2",
+        "esp32-h4",
+        "esp32h4",
+        "esp32-p4",
+        "esp32p4",
+        "esp32-s31",
+        "esp32s31",
+        "esp32-p4-wifi6-touch-lcd-7b",
+        "waveshare esp32-p4-wifi6-touch-lcd-7b",
+        "esp32-c5-touch-amoled-1.8",
+        "waveshare esp32-c5-touch-amoled-1.8"
+      ],
+      "topics": [
+        "esp-idf migration",
+        "idf migration",
+        "sdk migration",
+        "deprecated drivers",
+        "legacy drivers",
+        "esp-idf 6.0",
+        "esp-idf 6.x"
+      ],
+      "headings": [
+        "Legacy Drivers Removed or EOL in ESP-IDF v6.0",
+        "Other ESP-IDF v6.0 Changes"
+      ],
+      "note": "Check exact installed ESP-IDF and target migration guide; not an instruction to upgrade or use legacy removal dates unverified."
+    },
+    {
+      "id": "esp32-arduino-migration",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "10070e6db9a1567cc689d40ed6e60d5c46816173",
+      "path": "references/frameworks-and-ecosystem.md",
+      "targets": [
+        "esp32",
+        "esp32 classic",
+        "esp32 wroom",
+        "esp32 devkit",
+        "esp32 family",
+        "esp32-s2",
+        "esp32s2",
+        "esp32-s3",
+        "esp32s3",
+        "esp32-c2",
+        "esp32c2",
+        "esp32-c3",
+        "esp32c3",
+        "esp32-c5",
+        "esp32c5",
+        "esp32-c6",
+        "esp32c6",
+        "esp32-c61",
+        "esp32c61",
+        "esp32-h2",
+        "esp32h2",
+        "esp32-h4",
+        "esp32h4",
+        "esp32-p4",
+        "esp32p4",
+        "esp32-s31",
+        "esp32s31",
+        "esp32-p4-wifi6-touch-lcd-7b",
+        "waveshare esp32-p4-wifi6-touch-lcd-7b",
+        "esp32-c5-touch-amoled-1.8",
+        "waveshare esp32-c5-touch-amoled-1.8"
+      ],
+      "topics": [
+        "arduino migration",
+        "arduino esp32 migration",
+        "arduino 3",
+        "ledc migration",
+        "timer migration"
+      ],
+      "headings": [
+        "3. Arduino-ESP32 (v3.3.x)"
+      ],
+      "note": "Check the pinned Arduino core and target support; do not upgrade or import packages automatically."
+    },
+    {
+      "id": "esp32-display-integration",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "53a814c091fbe96d84a0c02ed787595c53bb5331",
+      "path": "references/lvgl/v9.6/esp32-integration.md",
+      "targets": [
+        "esp32",
+        "esp32 classic",
+        "esp32-s3",
+        "esp32s3",
+        "esp32-p4",
+        "esp32p4",
+        "esp32-c5",
+        "esp32c5",
+        "esp32-c6",
+        "esp32c6",
+        "esp32-c61",
+        "esp32c61",
+        "esp32-p4-wifi6-touch-lcd-7b",
+        "waveshare esp32-p4-wifi6-touch-lcd-7b",
+        "esp32-c5-touch-amoled-1.8",
+        "waveshare esp32-c5-touch-amoled-1.8"
+      ],
+      "topics": [
+        "lvgl 9.6",
+        "lvgl v9.6",
+        "mipi dsi",
+        "esp lvgl port"
+      ],
+      "headings": [
+        "1. ESP-IDF Project Setup (v5.5 LTS & v6.0)",
+        "3. Thread-Safe LVGL v9.6 Setup with `esp_lvgl_port` (^2.9.3)"
+      ],
+      "note": "Specific to LVGL 9.6 and compatible SDK/components; verify panel wiring, bus, DMA and versions; no performance guarantee."
+    },
+    {
+      "id": "waveshare-p4-7b",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "e55f1494da88457645fa108c7df8882387d552aa",
+      "path": "references/waveshare/dev-boards/esp32-p4.md",
+      "targets": [
+        "esp32-p4-wifi6-touch-lcd-7b",
+        "waveshare esp32-p4-wifi6-touch-lcd-7b"
+      ],
+      "topics": [
+        "display",
+        "lcd",
+        "pin",
+        "pins",
+        "gpio",
+        "touch",
+        "mipi dsi",
+        "lvgl"
+      ],
+      "headings": [
+        "ESP32-P4-WIFI6-Touch-LCD-7B",
+        "ESP32-P4 Firmware Integration Notes"
+      ],
+      "note": "Exact board only; verify PCB revision, schematic and BSP; do not reuse example pin assignments or FPS claims."
+    },
+    {
+      "id": "waveshare-c5-amoled",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "3aa02ca6ca17ad032444b022bf5b96b15511b142",
+      "path": "references/waveshare/dev-boards/esp32-c5.md",
+      "targets": [
+        "esp32-c5-touch-amoled-1.8",
+        "waveshare esp32-c5-touch-amoled-1.8"
+      ],
+      "topics": [
+        "display",
+        "amoled",
+        "pin",
+        "pins",
+        "gpio",
+        "touch",
+        "lvgl"
+      ],
+      "headings": [
+        "ESP32-C5-Touch-AMOLED-1.8",
+        "Firmware & Pinout Safety Notes"
+      ],
+      "note": "Exact board only; verify PCB revision, schematic and BSP; do not assume all variants share pins."
+    }
+  ]
+}

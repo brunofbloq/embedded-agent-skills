@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "id": "hardfault-diagnosis",
+      "monitor": "embedded-tool-calculators",
+      "repo": "captainluzik/oh-my-embedded",
+      "commit": "57ab091cbebf655a788fba579d027b690065ab4e",
+      "blob": "4e3457395e349cf83aae727f412ec28c97837fc6",
+      "path": "skills/firmware-debugger/SKILL.md",
+      "targets": [
+        "*"
+      ],
+      "topics": [
+        "hardfault",
+        "hard fault",
+        "cfsr",
+        "fault register"
+      ],
+      "headings": [
+        "Reading the Fault Registers",
+        "Decoding CFSR",
+        "Finding the Faulting Code"
+      ],
+      "note": "Cortex-M only where supported; verify fault registers for the exact core."
+    },
+    {
+      "id": "gdb-breakpoints",
+      "monitor": "embedded-tool-calculators",
+      "repo": "captainluzik/oh-my-embedded",
+      "commit": "57ab091cbebf655a788fba579d027b690065ab4e",
+      "blob": "4e3457395e349cf83aae727f412ec28c97837fc6",
+      "path": "skills/firmware-debugger/SKILL.md",
+      "targets": [
+        "*"
+      ],
+      "topics": [
+        "gdb",
+        "breakpoint",
+        "watchpoint"
+      ],
+      "headings": [
+        "Breakpoint Strategies"
+      ],
+      "note": "Read only; no probe operations without authorization."
+    },
+    {
+      "id": "dma-review",
+      "monitor": "embedded-tool-calculators",
+      "repo": "captainluzik/oh-my-embedded",
+      "commit": "57ab091cbebf655a788fba579d027b690065ab4e",
+      "blob": "4b9f2a4f198496ef3dda64126447a5906df219ef",
+      "path": "skills/embedded-review/SKILL.md",
+      "targets": [
+        "*"
+      ],
+      "topics": [
+        "dma",
+        "cache coherence",
+        "cache coherency"
+      ],
+      "headings": [
+        "Checklist: DMA and Cache Coherence"
+      ],
+      "note": "Independent review; verify actual cache/DMA and hardware evidence."
+    },
+    {
+      "id": "isr-review",
+      "monitor": "embedded-tool-calculators",
+      "repo": "captainluzik/oh-my-embedded",
+      "commit": "57ab091cbebf655a788fba579d027b690065ab4e",
+      "blob": "4b9f2a4f198496ef3dda64126447a5906df219ef",
+      "path": "skills/embedded-review/SKILL.md",
+      "targets": [
+        "*"
+      ],
+      "topics": [
+        "isr",
+        "interrupt",
+        "volatile",
+        "race condition"
+      ],
+      "headings": [
+        "Checklist: Volatile Correctness",
+        "Checklist: ISR Best Practices",
+        "Checklist: Critical Sections"
+      ],
+      "note": "Candidate test ideas only; independent oracle and real evidence required."
+    },
+    {
+      "id": "renode-uart",
+      "monitor": "renode-tmnl-patterns",
+      "repo": "creatifcoding/gbg",
+      "commit": "421d4561df6a0385cb087540cdf63996826c2375",
+      "blob": "1aa41b302c14b2a2523779f4b87213027d2c4097",
+      "path": "packages/tmnl/.claude/skills/renode-development/SKILL.md",
+      "targets": [
+        "*"
+      ],
+      "topics": [
+        "renode uart",
+        "renode telemetry",
+        "uart silence"
+      ],
+      "headings": [
+        "Decision Tree: UART Silence",
+        "Pattern 2: Adjust UART Port"
+      ],
+      "note": "TMNL-specific examples; do not reuse ports, scripts, model claims or execute commands."
+    }
+  ]
+}

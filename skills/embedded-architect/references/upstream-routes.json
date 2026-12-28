@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "id": "f411-capabilities",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "4b24f1dce98683cada8aae047a7e79409d30ec29",
+      "path": "skills/stm32/stm32f411-blackpill/SKILL.md",
+      "targets": [
+        "stm32f411 black pill",
+        "stm32f411ceu6 black pill",
+        "stm32f411-blackpill",
+        "weact black pill f411"
+      ],
+      "topics": [
+        "architecture",
+        "memory",
+        "resource",
+        "clock",
+        "usb"
+      ],
+      "headings": [
+        "Orientation"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "pico-capabilities",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "e5a6ef613a61d158cb74dadd9779101afa35f5e8",
+      "path": "skills/rp2/rp2040-pico/SKILL.md",
+      "targets": [
+        "raspberry pi pico",
+        "rp2040 pico",
+        "rp2040-pico",
+        "pico h"
+      ],
+      "topics": [
+        "architecture",
+        "memory",
+        "resource",
+        "power",
+        "pwm"
+      ],
+      "headings": [
+        "Orientation"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "h750-capabilities",
+      "monitor": "mcu-board-profiles",
+      "repo": "alexex1993/mcu-skills",
+      "commit": "816967f30a7dbdf4759ad585b822eda3575f720c",
+      "blob": "03f3401ab4760f94097206da4e8b9b16b82525ee",
+      "path": "skills/stm32/stm32h750-weact/SKILL.md",
+      "targets": [
+        "weact stm32h750",
+        "stm32h750 weact",
+        "stm32h750-weact",
+        "ministm32h7xx"
+      ],
+      "topics": [
+        "architecture",
+        "memory",
+        "resource",
+        "clock",
+        "dma"
+      ],
+      "headings": [
+        "Orientation"
+      ],
+      "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "rtos-partition",
+      "monitor": "rovinax-embedded",
+      "repo": "rovinax/embedded-skills",
+      "commit": "022ce31b469b1a1d0c1261c2c8d0f3e07b2c0bbc",
+      "blob": "e66717e6bb691387640ebdc28e8f44b8500f7be4",
+      "path": "skills/embedded-rtos-design/SKILL.md",
+      "targets": [
+        "*"
+      ],
+      "topics": [
+        "rtos",
+        "scheduling",
+        "task ownership",
+        "priority",
+        "ipc"
+      ],
+      "headings": [
+        "RTOS Design Principles",
+        "Priority Rules",
+        "Inter-Task Communication Rules"
+      ],
+      "note": "Compare options; do not mandate an RTOS or external architecture."
+    },
+    {
+      "id": "driver-boundaries",
+      "monitor": "rovinax-embedded",
+      "repo": "rovinax/embedded-skills",
+      "commit": "022ce31b469b1a1d0c1261c2c8d0f3e07b2c0bbc",
+      "blob": "5c2470718770bf5687112e707d77c01c9a1f98fa",
+      "path": "skills/embedded-driver-design/SKILL.md",
+      "targets": [
+        "*"
+      ],
+      "topics": [
+        "driver architecture",
+        "driver interface",
+        "bus abstraction",
+        "driver design"
+      ],
+      "headings": [
+        "Driver Layer Responsibility Boundaries",
+        "Bus Abstraction Rules",
+        "Device Context Rules"
+      ],
+      "note": "Use patterns only where compatible with local interfaces and design gates."
+    },
+    {
+      "id": "esp32-soc-selection",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "22dbb76b5dd7228ba00bbe53fe6957860ee4e204",
+      "path": "references/platforms/esp32-pins.md",
+      "targets": [
+        "esp32 family",
+        "esp32",
+        "generic"
+      ],
+      "topics": [
+        "esp32 soc selection",
+        "esp32 chip selection",
+        "esp32 variant comparison"
+      ],
+      "headings": [
+        "Variant Comparison Table"
+      ],
+      "note": "Candidate comparison only; verify each SoC datasheet, production availability and SDK support; no board pin assignment."
+    },
+    {
+      "id": "esp32-c5-architecture",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "48ec75359dab292a1883bb5a144b921ba8a9e620",
+      "path": "references/esp32-c5/specs.md",
+      "targets": [
+        "esp32-c5",
+        "esp32c5"
+      ],
+      "topics": [
+        "architecture",
+        "memory",
+        "resource",
+        "soc selection",
+        "capabilities",
+        "peripheral"
+      ],
+      "headings": [
+        "1. Core Architecture",
+        "2. Memory & Storage",
+        "3. Peripheral Mapping"
+      ],
+      "note": "SoC-level candidate constraints only; verify exact package, module schematic, silicon errata and installed SDK."
+    },
+    {
+      "id": "esp32-c61-architecture",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "95c3da8e1fa4de89bf8d6754a44cf9472e6c9eb3",
+      "path": "references/esp32-c61/specs.md",
+      "targets": [
+        "esp32-c61",
+        "esp32c61"
+      ],
+      "topics": [
+        "architecture",
+        "memory",
+        "resource",
+        "soc selection",
+        "capabilities",
+        "peripheral"
+      ],
+      "headings": [
+        "1. Core Architecture",
+        "2. Memory & Storage",
+        "3. Peripheral Mapping"
+      ],
+      "note": "SoC-level candidate constraints only; verify exact package, module schematic, silicon errata and installed SDK."
+    },
+    {
+      "id": "esp32-h4-architecture",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "8e980f5e8b004a0656256dbea7a109b7c1c4f74d",
+      "path": "references/esp32-h4/specs.md",
+      "targets": [
+        "esp32-h4",
+        "esp32h4"
+      ],
+      "topics": [
+        "architecture",
+        "memory",
+        "resource",
+        "soc selection",
+        "capabilities",
+        "peripheral"
+      ],
+      "headings": [
+        "1. Core Architecture",
+        "2. Memory & Storage",
+        "3. Peripheral Mapping"
+      ],
+      "note": "SoC-level candidate constraints only; verify exact package, module schematic, silicon errata and installed SDK."
+    },
+    {
+      "id": "esp32-s31-architecture",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "7faed1b8c3136df0d01e3b21fa26cf6295a8bc80",
+      "path": "references/esp32-s31/specs.md",
+      "targets": [
+        "esp32-s31",
+        "esp32s31"
+      ],
+      "topics": [
+        "architecture",
+        "memory",
+        "resource",
+        "soc selection",
+        "capabilities",
+        "peripheral"
+      ],
+      "headings": [
+        "1. Core Architecture",
+        "2. Memory & Storage",
+        "3. Peripheral Mapping"
+      ],
+      "note": "Advisory only; verify production silicon, final datasheet, availability and target support before selection."
+    }
+  ]
+}

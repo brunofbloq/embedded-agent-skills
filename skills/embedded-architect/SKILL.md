@@ -50,3 +50,5 @@ The architect owns the decision and evidence gates, not necessarily every line o
 - Do not claim safety certification, WCET, power or hardware qualification from architectural reasoning alone.
 
 **Output:** Right-sized context/topology, evaluated alternatives, explicit Proceed/Revise/Reject decision, interface and resource contracts, dependency-ordered modules, approval/checkpoint status and a verification plan. State what has *not* been implemented or tested.
+
+**Optional PKR:** If core references are insufficient for a specific technical question, use [upstream-knowledge.md](references/upstream-knowledge.md). Retrieve only task-relevant Markdown evidence; keep the core workflow and obligations unchanged.

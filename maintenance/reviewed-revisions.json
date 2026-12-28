@@ -8,7 +8,7 @@
       "commit": "022ce31b469b1a1d0c1261c2c8d0f3e07b2c0bbc"
     },
     "esp32-agent": {
-      "commit": "e2685bc61f5e37f23b4693f42ec9c2924c5e0899"
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0"
     },
     "esp32-agent-alt": {
       "commit": "b57c80dd83c59c6a227abc74ab8f0debdcb35dba"

@@ -133,3 +133,52 @@ shown is upstream context volume, not demonstrated model-runtime speedup.
 Cold runs took about 1.8–4.6 seconds; no-match requires no fetch. Agent
 activation overhead, actual input/output token billing
 and task-quality impact require a future end-to-end evaluation.
+
+## End-to-end agent benchmark (separate from retrieval microbenchmark)
+
+The Codex runner uses the original pre-PKR commit and the checked-out feature
+commit, exports only the selected skill to a new temporary directory for each
+run, and supplies the same task and instructions in both arms. Use a normal
+local Codex CLI installation with a supported model and active authentication.
+The runner requires Python's standard library, Git and Codex CLI; none are new
+skill runtime dependencies.
+
+```sh
+# Six independent agent sessions: one pair per skill.
+python scripts/benchmark_pkr_e2e.py --model YOUR_MODEL_ID --repeats 1 --out /tmp/pkr-e2e-warm
+# Recommended: three repeats per arm and skill (18 independent sessions).
+python scripts/benchmark_pkr_e2e.py --model YOUR_MODEL_ID --repeats 3 --out /tmp/pkr-e2e-warm-3
+# Separate cold-cache comparison; needs network access in the Codex sandbox.
+python scripts/benchmark_pkr_e2e.py --model YOUR_MODEL_ID --cache cold --repeats 3 --out /tmp/pkr-e2e-cold-3
+```
+
+Record exact model, reasoning effort, CLI version, commit IDs, cache mode and
+random seed. Both arms use the active skill and relevant core references;
+only the feature arm has PKR. Warm mode populates verified cache before timing,
+and cold mode starts empty. Runs are shuffled and serial to avoid systematic
+ordering/concurrency effects. Each task is synthetic and constrained: RTOS
+scheduling review, STM32H750 DMA/cache implementation sketch, Cortex-M fault
+diagnosis. No physical hardware or SDK build is claimed. These cases measure
+technical responses, not all engineering workflows or production correctness.
+
+Use the actual CLI `turn.completed` usage counters (input, cached input if
+present, output, other reported fields) and elapsed wall time including startup,
+model calls and tools. Cached input is a subset of input, not an additional
+count. Missing telemetry or failed runs stop the benchmark without substituting
+estimates. Examine raw JSONL to verify that PKR retrieval really ran and
+succeeded; an agent can legitimately decide it is unnecessary. Report
+non-use separately; do not silently discard it.
+
+A reviewer who cannot see the arm or raw logs scores the anonymized answers
+using the five case-specific criteria in `rubrics.json` and
+`blind-review.csv`: 0 incorrect/missing, 1 incomplete, 2 correct/complete,
+for a maximum of 10. Critical unsafe recommendations or invented validation
+are failures irrespective of numeric score. Join scores by random answer ID
+to `results.jsonl` after review. The reviewer should use the task facts and
+appropriate primary technical evidence, not the upstream excerpt as the oracle.
+Use a second independent reviewer for disputed scores.
+
+The preflight in the hosted execution environment on 2026-12-28 failed before
+inference (read-only Codex state directory, then nested sandbox initialization
+error). No actual end-to-end results or judged quality scores are available
+from that environment. The harness must be run on a compatible local host.

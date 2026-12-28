@@ -4,7 +4,6 @@
 [![Format](https://img.shields.io/badge/format-Agent%20Skills-6750A4)](https://agentskills.io/)
 [![CI](https://img.shields.io/badge/CI-GitHub%20Actions%20configured-0969DA)](.github/workflows/validate-skills.yml)
 [![Upstream](https://img.shields.io/badge/upstream-16%20sources%20monitored-216E39)](maintenance/sources.json)
-[![LLM](https://img.shields.io/badge/upstream%20PRs-no%20LLM-216E39)](.github/workflows/upstream-review.yml)
 
 
 
@@ -20,6 +19,14 @@
 
 **Portable, lean, engineering-focused agent skills for embedded development.** Architecture decision-making, implementation and independent verification are separate capabilities. Supports bare-metal MCU, RTOS, embedded Linux and heterogeneous systems, with on-demand references rather than unnecessary baseline prompt tokens.
 
+
+## Community and contributing
+
+- [MIT License](LICENSE) — terms for original project material.
+- [Contributing guidelines](CONTRIBUTING.md) — skill changes, validation and pull requests.
+- [Code of Conduct](CODE_OF_CONDUCT.md) — community expectations and reporting.
+- [Issue templates](https://github.com/brunofbloq/embedded-agent-skills/issues/new/choose) — report bugs or propose improvements.
+- [Pull request template](.github/pull_request_template.md) and [upstream review policy](maintenance/UPSTREAM_POLICY.md).
 
 ## Skills
 
@@ -49,10 +56,10 @@ Use `--dry-run` to preview paths, `--skill embedded-architect` to install only o
 
 | Agent / product | Project-local destination | User-global destination | Discovery / invocation |
 | --- | --- | --- | --- |
-| **OpenAI Codex CLI / IDE** | `<firmware-repo>/.agents/skills/<name>/` | `~/.agents/skills/<name>/` | Codex discovers skills in those locations; explicitly request `embedded-architect` or select the skill |
-| **Anthropic Claude Code** | `<firmware-repo>/.claude/skills/<name>/` | `~/.claude/skills/<name>/` | Start a new session; invoke `/embedded-architect`, `/embedded-developer` or `/embedded-qa` |
-| **xAI Grok Build CLI** | `<firmware-repo>/.grok/skills/<name>/` | `~/.grok/skills/<name>/` | Invoke `/embedded-architect` etc. in **Grok Build**. This is not an install path for the Grok.com chat UI |
-| **Nous Hermes Agent** | `<firmware-repo>/.hermes/skills/<name>/` | `~/.hermes/skills/<name>/` | Trust the project once, then start a new session and use `/embedded-architect` etc. |
+| <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/codex-color.svg" alt="" width="24" height="24" /> **OpenAI Codex CLI / IDE** | `<firmware-repo>/.agents/skills/<name>/` | `~/.agents/skills/<name>/` | Codex discovers skills in those locations; explicitly request `embedded-architect` or select the skill |
+| <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/claude-color.svg" alt="" width="24" height="24" /> **Anthropic Claude Code** | `<firmware-repo>/.claude/skills/<name>/` | `~/.claude/skills/<name>/` | Start a new session; invoke `/embedded-architect`, `/embedded-developer` or `/embedded-qa` |
+| <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/grok.svg" alt="" width="24" height="24" /> **xAI Grok Build CLI** | `<firmware-repo>/.grok/skills/<name>/` | `~/.grok/skills/<name>/` | Invoke `/embedded-architect` etc. in **Grok Build**. This is not an install path for the Grok.com chat UI |
+| <img src="https://raw.githubusercontent.com/NousResearch/hermes-agent/8b099e156737f13756f6293f6297e4c16e68ea67/assets/icon-master.svg" alt="" width="24" height="24" /> **Nous Hermes Agent** | `<firmware-repo>/.hermes/skills/<name>/` | `~/.hermes/skills/<name>/` | Trust the project once, then start a new session and use `/embedded-architect` etc. |
 
 These are **different agent runtimes**. A skill folder is not automatically installed into every agent merely because another agent can see it. If you want the same project to work in all four tools, run the installer once per `--agent`. To install user-wide instead, use:
 
@@ -215,4 +222,11 @@ All three skills use minimal `SKILL.md` entrypoints and conditional references. 
 
 ## Provenance and security
 
-The architecture approval process was adapted from the earlier `embedded-systems-architect` skill: evaluated design first, explicit decision/approval, interface-first modules, validated checkpoints. Its platform-specific hardcoded assumptions were replaced by conditional, exact-target checks. The upstream reference list records the inspected original projects, not inherited code execution authority. The repository includes original instructional material but no forced third-party license; choose a suitable license before public release.
+The architecture approval process was adapted from the earlier `embedded-systems-architect` skill: evaluated design first, explicit decision/approval, interface-first modules, validated checkpoints. Its platform-specific hardcoded assumptions were replaced by conditional, exact-target checks. The upstream reference list records the inspected original projects, not inherited code execution authority. Original project material is released under the [MIT License](LICENSE). Third-party materials, including the Contributor Covenant and linked product logos, remain subject to their own terms and attribution requirements; the MIT License does not grant rights to third-party trademarks or relicense upstream material.
+
+## Extras
+
+Related projects worth exploring alongside these skills:
+
+- [lliki](https://github.com/brunofbloq/lliki) — repository-local Markdown knowledge and context management for coding agents.
+- [lliki-graph](https://github.com/brunofbloq/lliki-graph) — terminal graph visualizer for linked Markdown wiki trees.

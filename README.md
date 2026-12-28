@@ -117,6 +117,26 @@ Confirm the installed `SKILL.md` frontmatter matches the folder name. If you pre
 
 See [UPSTREAM_POLICY.md](maintenance/UPSTREAM_POLICY.md) for the constraints and state handling. Note that bot-created PRs made using `GITHUB_TOKEN` may not trigger independent downstream CI on their own; the upstream workflow includes pre-PR validation for this reason.
 
+## Progressive Knowledge Retrieval (PKR)
+
+The three skills retain their core knowledge and workflows. For a specific
+evidence gap, they can optionally retrieve only relevant Markdown sections
+from curated, commit-pinned upstream sources. PKR uses deterministic
+target/topic routing, verified local caching and a bounded context budget;
+it never installs or activates upstream skills, runs external scripts or
+requires external Python packages.
+
+Example from the repository root:
+
+```sh
+python skills/embedded-developer/scripts/retrieve_knowledge.py --target "stm32f411 black pill" --topic "usb clock"
+```
+
+The V1 pilot covers 30 routes across five existing upstream repositories.
+See [PKR design, usage and benchmarks](maintenance/PKR.md). Upstream
+information supplements, but never overrides, the core skill or exact
+vendor/project documentation.
+
 ## Public repositories and acknowledgments
 
 This project draws on publicly available embedded-development skills, testing workflows, and official SDK/tooling repositories. The projects below informed the design or serve as ongoing technical references. **Inclusion here is an acknowledgment, not a claim of affiliation, endorsement, or permission to reuse code outside its license.** This project's original two-phase architecture reasoning workflow also draws on the author's earlier, privately supplied `embedded-systems-architect` skill.

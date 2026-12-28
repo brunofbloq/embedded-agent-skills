@@ -36,3 +36,5 @@ owner cost-stop. Budget exhaustion requires diagnosis, not an identical retry.
 Use `scripts/summarize_robot.py` to summarize Robot `output.xml` (when produced). Do not invent Renode MCP integrations: verify a real installed adapter before relying on it. Protect shared debug probes, UART sockets, and power equipment from concurrent tests.
 
 **Deliver:** test environment and constraints; commands executed; assertions/results with evidence location; simulated-versus-physical coverage; remaining risks.
+
+**Optional PKR:** If core references are insufficient for a specific technical question, use [upstream-knowledge.md](references/upstream-knowledge.md). Retrieve only task-relevant Markdown evidence; keep the core workflow and obligations unchanged.

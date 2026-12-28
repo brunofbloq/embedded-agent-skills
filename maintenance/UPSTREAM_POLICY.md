@@ -31,3 +31,10 @@ The monitor is scheduled weekly and can be dispatched manually. Third-party repo
 ## Backfill / bootstrap
 
 Baseline values in `reviewed-revisions.json` correspond to observed public GitHub revisions as of 2026-10-18. If a source is added, set its baseline explicitly from the public API and document what was reviewed; never auto-bootstrap to whatever HEAD happens to be and silently label it reviewed. To check source changes without writing anything, use `python scripts/check_upstream.py --dry-run`.
+
+## Runtime PKR references
+
+[Progressive Knowledge Retrieval](PKR.md) uses separately curated Markdown paths,
+commit and blob pins, and exact headings. A reviewed baseline change must never
+automatically update these runtime pins. Review applicability, licensing and
+selected sections before a deliberate route PR; the monitor remains unchanged.

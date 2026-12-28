@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import importlib.util
 import re
 import sys
 from pathlib import Path
@@ -83,6 +84,33 @@ def validate_skill(path: Path) -> None:
             raise ValueError(f'Unexpected symlink in skill: {candidate}')
 
 
+def validate_pkr(manifest: dict) -> int:
+    # Each standalone skill contains the same dependency-free helper. Keep mirrors
+    # identical so direct folder copies and individual ZIPs both work.
+    helper = ROOT / 'skills/embedded-developer/scripts/retrieve_knowledge.py'
+    spec = importlib.util.spec_from_file_location('pkr_validate', helper)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monitors = {source['id']: source for source in manifest['sources']}
+    total = 0
+    for skill in sorted(SKILL_NAMES):
+        folder = ROOT / 'skills' / skill
+        if (folder / 'scripts/retrieve_knowledge.py').read_bytes() != helper.read_bytes():
+            raise ValueError(f'PKR helper mirror differs: {skill}')
+        routes = module.load_routes(folder / 'references/upstream-routes.json')
+        if not routes:
+            raise ValueError(f'No PKR routes: {skill}')
+        for route in routes:
+            source = monitors.get(route['monitor'])
+            if (not source or source['repo'] != route['repo'] or skill not in source['skills']
+                    or source['mode'] != 'files'
+                    or not any(route['path'] == p or (p.endswith('/') and route['path'].startswith(p))
+                               for p in source['paths'])):
+                raise ValueError(f'PKR route outside monitored scope: {route["id"]}')
+        total += len(routes)
+    return total
+
+
 def main() -> None:
     manifest = json.loads((ROOT / 'maintenance' / 'sources.json').read_text(encoding='utf-8'))
     revisions = json.loads((ROOT / 'maintenance' / 'reviewed-revisions.json').read_text(encoding='utf-8'))
@@ -92,7 +120,8 @@ def main() -> None:
         raise ValueError(f'Unexpected skills: {dirs}')
     for name in sorted(SKILL_NAMES):
         validate_skill(ROOT / 'skills' / name)
-    print(f'PASS: {len(SKILL_NAMES)} skills and {len(manifest["sources"])} upstream monitors')
+    route_count = validate_pkr(manifest)
+    print(f'PASS: {len(SKILL_NAMES)} skills, {len(manifest["sources"])} upstream monitors, {route_count} PKR routes')
 
 
 if __name__ == '__main__':

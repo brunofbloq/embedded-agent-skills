@@ -24,4 +24,4 @@ jobs:
           python -m unittest discover -s skills/embedded-qa/tests -v
       - name: Syntax-check Python
         run: |
-          python -m compileall -q scripts skills/embedded-qa/scripts
+          python -m compileall -q scripts skills

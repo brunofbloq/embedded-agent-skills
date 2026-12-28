@@ -122,6 +122,132 @@
         "Device Context Rules"
       ],
       "note": "Use patterns only where compatible with local interfaces and design gates."
+    },
+    {
+      "id": "esp32-soc-selection",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "22dbb76b5dd7228ba00bbe53fe6957860ee4e204",
+      "path": "references/platforms/esp32-pins.md",
+      "targets": [
+        "esp32 family",
+        "esp32",
+        "generic"
+      ],
+      "topics": [
+        "esp32 soc selection",
+        "esp32 chip selection",
+        "esp32 variant comparison"
+      ],
+      "headings": [
+        "Variant Comparison Table"
+      ],
+      "note": "Candidate comparison only; verify each SoC datasheet, production availability and SDK support; no board pin assignment."
+    },
+    {
+      "id": "esp32-c5-architecture",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "48ec75359dab292a1883bb5a144b921ba8a9e620",
+      "path": "references/esp32-c5/specs.md",
+      "targets": [
+        "esp32-c5",
+        "esp32c5"
+      ],
+      "topics": [
+        "architecture",
+        "memory",
+        "resource",
+        "soc selection",
+        "capabilities",
+        "peripheral"
+      ],
+      "headings": [
+        "1. Core Architecture",
+        "2. Memory & Storage",
+        "3. Peripheral Mapping"
+      ],
+      "note": "SoC-level candidate constraints only; verify exact package, module schematic, silicon errata and installed SDK."
+    },
+    {
+      "id": "esp32-c61-architecture",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "95c3da8e1fa4de89bf8d6754a44cf9472e6c9eb3",
+      "path": "references/esp32-c61/specs.md",
+      "targets": [
+        "esp32-c61",
+        "esp32c61"
+      ],
+      "topics": [
+        "architecture",
+        "memory",
+        "resource",
+        "soc selection",
+        "capabilities",
+        "peripheral"
+      ],
+      "headings": [
+        "1. Core Architecture",
+        "2. Memory & Storage",
+        "3. Peripheral Mapping"
+      ],
+      "note": "SoC-level candidate constraints only; verify exact package, module schematic, silicon errata and installed SDK."
+    },
+    {
+      "id": "esp32-h4-architecture",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "8e980f5e8b004a0656256dbea7a109b7c1c4f74d",
+      "path": "references/esp32-h4/specs.md",
+      "targets": [
+        "esp32-h4",
+        "esp32h4"
+      ],
+      "topics": [
+        "architecture",
+        "memory",
+        "resource",
+        "soc selection",
+        "capabilities",
+        "peripheral"
+      ],
+      "headings": [
+        "1. Core Architecture",
+        "2. Memory & Storage",
+        "3. Peripheral Mapping"
+      ],
+      "note": "SoC-level candidate constraints only; verify exact package, module schematic, silicon errata and installed SDK."
+    },
+    {
+      "id": "esp32-s31-architecture",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "7faed1b8c3136df0d01e3b21fa26cf6295a8bc80",
+      "path": "references/esp32-s31/specs.md",
+      "targets": [
+        "esp32-s31",
+        "esp32s31"
+      ],
+      "topics": [
+        "architecture",
+        "memory",
+        "resource",
+        "soc selection",
+        "capabilities",
+        "peripheral"
+      ],
+      "headings": [
+        "1. Core Architecture",
+        "2. Memory & Storage",
+        "3. Peripheral Mapping"
+      ],
+      "note": "Advisory only; verify production silicon, final datasheet, availability and target support before selection."
     }
   ]
 }

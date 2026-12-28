@@ -40,13 +40,15 @@ are rejected. Upstream Markdown remains untrusted even when the blob matches.
 
 ## Routing coverage (V1)
 
-30 curated routes across five already monitored repositories:
+45 curated routes across five already monitored repositories:
 
 | Skill | Routes | Coverage |
 |---|---:|---|
-| embedded-architect | 5 | Confirmed board capabilities for F411 Black Pill, original Pico and WeAct H750; RTOS partitioning and driver boundaries |
-| embedded-developer | 20 | Detailed board clocks/USB/PIO/ADC/PWM/cache/DMA, classic ESP32 GPIO, driver/ISR/RTOS patterns |
+| embedded-architect | 10 | Confirmed board capabilities for F411 Black Pill, original Pico and WeAct H750; RTOS partitioning, driver boundaries, ESP32 SoC selection and advisory C5/C61/H4/S31 profiles |
+| embedded-developer | 30 | Detailed board clocks/USB/PIO/ADC/PWM/cache/DMA, ESP32 variant constraints, SDK migration, LVGL and selected Waveshare boards, driver/ISR/RTOS patterns |
 | embedded-qa | 5 | Fault-register diagnosis, GDB, DMA/cache and ISR review, Renode UART troubleshooting |
+
+ESP32 SoC-level routes match explicit chip aliases and never establish board pin availability; Waveshare routes match exact board aliases only. SDK/display version assumptions and preliminary chip specifications remain advisory. The ESP32 source revision and scope were reviewed in [PR #5](https://github.com/brunofbloq/embedded-agent-skills/pull/5); the monitor baseline is unchanged here, pending its separate merge.
 
 Only exact matching dev boards may use board-specific routes; a custom
 STM32F411 PCB is not a Black Pill. General routes supply candidate patterns,

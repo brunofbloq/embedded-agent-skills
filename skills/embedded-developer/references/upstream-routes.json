@@ -102,8 +102,8 @@
       "id": "esp32-pin-reservations",
       "monitor": "esp32-agent",
       "repo": "ezrover/ESP32-AI-Agent-Skill",
-      "commit": "e2685bc61f5e37f23b4693f42ec9c2924c5e0899",
-      "blob": "a8f60487fc3893373f391ef3c04d5f1d6adbdefe",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "22dbb76b5dd7228ba00bbe53fe6957860ee4e204",
       "path": "references/platforms/esp32-pins.md",
       "targets": [
         "esp32",
@@ -460,6 +460,330 @@
         "14.6 USB CDC over the same Type-C cable"
       ],
       "note": "Exact board/revision and SDK only; verify schematic and vendor documentation."
+    },
+    {
+      "id": "esp32-s3-memory",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "33420a940887a3413f5175fa380d9ddb206f2e23",
+      "path": "references/esp32-s3/specs.md",
+      "targets": [
+        "esp32-s3",
+        "esp32s3",
+        "esp32-s3-wroom-1-n8r8",
+        "esp32-s3-wroom-1-n16r8"
+      ],
+      "topics": [
+        "gpio",
+        "pin",
+        "pins",
+        "flash",
+        "psram",
+        "strapping",
+        "adc"
+      ],
+      "headings": [
+        "4. Hardware Safety & Constraints"
+      ],
+      "note": "Check exact S3 memory wiring, exposure and eFuses; never assume quad memory makes a pin usable."
+    },
+    {
+      "id": "esp32-c3-adc",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "afa0c6398e18d63aa238d0e6756e4be5cac5ad3a",
+      "path": "references/esp32-c3/specs.md",
+      "targets": [
+        "esp32-c3",
+        "esp32c3"
+      ],
+      "topics": [
+        "adc",
+        "adc2",
+        "analog input",
+        "gpio",
+        "pin",
+        "pins",
+        "strapping"
+      ],
+      "headings": [
+        "4. Hardware Safety & Constraints"
+      ],
+      "note": "ADC-183 and ADC2 oneshot restrictions are revision/SDK dependent; use official errata and current target docs."
+    },
+    {
+      "id": "esp32-c5-constraints",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "48ec75359dab292a1883bb5a144b921ba8a9e620",
+      "path": "references/esp32-c5/specs.md",
+      "targets": [
+        "esp32-c5",
+        "esp32c5"
+      ],
+      "topics": [
+        "gpio",
+        "pin",
+        "pins",
+        "adc",
+        "flash",
+        "psram",
+        "strapping"
+      ],
+      "headings": [
+        "4. Hardware Safety & Constraints"
+      ],
+      "note": "SoC-level candidate constraints only; verify exact package, module schematic, silicon errata and installed SDK."
+    },
+    {
+      "id": "esp32-c61-constraints",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "95c3da8e1fa4de89bf8d6754a44cf9472e6c9eb3",
+      "path": "references/esp32-c61/specs.md",
+      "targets": [
+        "esp32-c61",
+        "esp32c61"
+      ],
+      "topics": [
+        "gpio",
+        "pin",
+        "pins",
+        "adc",
+        "flash",
+        "psram",
+        "strapping"
+      ],
+      "headings": [
+        "4. Hardware Safety & Constraints"
+      ],
+      "note": "SoC-level candidate constraints only; verify exact package, module schematic, silicon errata and installed SDK."
+    },
+    {
+      "id": "esp32-h4-constraints",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "8e980f5e8b004a0656256dbea7a109b7c1c4f74d",
+      "path": "references/esp32-h4/specs.md",
+      "targets": [
+        "esp32-h4",
+        "esp32h4"
+      ],
+      "topics": [
+        "gpio",
+        "pin",
+        "pins",
+        "adc",
+        "flash",
+        "psram",
+        "strapping"
+      ],
+      "headings": [
+        "4. Hardware Safety & Constraints"
+      ],
+      "note": "SoC-level candidate constraints only; verify exact package, module schematic, silicon errata and installed SDK."
+    },
+    {
+      "id": "esp32-idf-migration",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "10070e6db9a1567cc689d40ed6e60d5c46816173",
+      "path": "references/frameworks-and-ecosystem.md",
+      "targets": [
+        "esp32",
+        "esp32 classic",
+        "esp32 wroom",
+        "esp32 devkit",
+        "esp32 family",
+        "esp32-s2",
+        "esp32s2",
+        "esp32-s3",
+        "esp32s3",
+        "esp32-c2",
+        "esp32c2",
+        "esp32-c3",
+        "esp32c3",
+        "esp32-c5",
+        "esp32c5",
+        "esp32-c6",
+        "esp32c6",
+        "esp32-c61",
+        "esp32c61",
+        "esp32-h2",
+        "esp32h2",
+        "esp32-h4",
+        "esp32h4",
+        "esp32-p4",
+        "esp32p4",
+        "esp32-s31",
+        "esp32s31",
+        "esp32-p4-wifi6-touch-lcd-7b",
+        "waveshare esp32-p4-wifi6-touch-lcd-7b",
+        "esp32-c5-touch-amoled-1.8",
+        "waveshare esp32-c5-touch-amoled-1.8"
+      ],
+      "topics": [
+        "esp-idf migration",
+        "idf migration",
+        "sdk migration",
+        "deprecated drivers",
+        "legacy drivers",
+        "esp-idf 6.0",
+        "esp-idf 6.x"
+      ],
+      "headings": [
+        "Legacy Drivers Removed or EOL in ESP-IDF v6.0",
+        "Other ESP-IDF v6.0 Changes"
+      ],
+      "note": "Check exact installed ESP-IDF and target migration guide; not an instruction to upgrade or use legacy removal dates unverified."
+    },
+    {
+      "id": "esp32-arduino-migration",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "10070e6db9a1567cc689d40ed6e60d5c46816173",
+      "path": "references/frameworks-and-ecosystem.md",
+      "targets": [
+        "esp32",
+        "esp32 classic",
+        "esp32 wroom",
+        "esp32 devkit",
+        "esp32 family",
+        "esp32-s2",
+        "esp32s2",
+        "esp32-s3",
+        "esp32s3",
+        "esp32-c2",
+        "esp32c2",
+        "esp32-c3",
+        "esp32c3",
+        "esp32-c5",
+        "esp32c5",
+        "esp32-c6",
+        "esp32c6",
+        "esp32-c61",
+        "esp32c61",
+        "esp32-h2",
+        "esp32h2",
+        "esp32-h4",
+        "esp32h4",
+        "esp32-p4",
+        "esp32p4",
+        "esp32-s31",
+        "esp32s31",
+        "esp32-p4-wifi6-touch-lcd-7b",
+        "waveshare esp32-p4-wifi6-touch-lcd-7b",
+        "esp32-c5-touch-amoled-1.8",
+        "waveshare esp32-c5-touch-amoled-1.8"
+      ],
+      "topics": [
+        "arduino migration",
+        "arduino esp32 migration",
+        "arduino 3",
+        "ledc migration",
+        "timer migration"
+      ],
+      "headings": [
+        "3. Arduino-ESP32 (v3.3.x)"
+      ],
+      "note": "Check the pinned Arduino core and target support; do not upgrade or import packages automatically."
+    },
+    {
+      "id": "esp32-display-integration",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "53a814c091fbe96d84a0c02ed787595c53bb5331",
+      "path": "references/lvgl/v9.6/esp32-integration.md",
+      "targets": [
+        "esp32",
+        "esp32 classic",
+        "esp32-s3",
+        "esp32s3",
+        "esp32-p4",
+        "esp32p4",
+        "esp32-c5",
+        "esp32c5",
+        "esp32-c6",
+        "esp32c6",
+        "esp32-c61",
+        "esp32c61",
+        "esp32-p4-wifi6-touch-lcd-7b",
+        "waveshare esp32-p4-wifi6-touch-lcd-7b",
+        "esp32-c5-touch-amoled-1.8",
+        "waveshare esp32-c5-touch-amoled-1.8"
+      ],
+      "topics": [
+        "lvgl 9.6",
+        "lvgl v9.6",
+        "mipi dsi",
+        "esp lvgl port"
+      ],
+      "headings": [
+        "1. ESP-IDF Project Setup (v5.5 LTS & v6.0)",
+        "3. Thread-Safe LVGL v9.6 Setup with `esp_lvgl_port` (^2.9.3)"
+      ],
+      "note": "Specific to LVGL 9.6 and compatible SDK/components; verify panel wiring, bus, DMA and versions; no performance guarantee."
+    },
+    {
+      "id": "waveshare-p4-7b",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "e55f1494da88457645fa108c7df8882387d552aa",
+      "path": "references/waveshare/dev-boards/esp32-p4.md",
+      "targets": [
+        "esp32-p4-wifi6-touch-lcd-7b",
+        "waveshare esp32-p4-wifi6-touch-lcd-7b"
+      ],
+      "topics": [
+        "display",
+        "lcd",
+        "pin",
+        "pins",
+        "gpio",
+        "touch",
+        "mipi dsi",
+        "lvgl"
+      ],
+      "headings": [
+        "ESP32-P4-WIFI6-Touch-LCD-7B",
+        "ESP32-P4 Firmware Integration Notes"
+      ],
+      "note": "Exact board only; verify PCB revision, schematic and BSP; do not reuse example pin assignments or FPS claims."
+    },
+    {
+      "id": "waveshare-c5-amoled",
+      "monitor": "esp32-agent",
+      "repo": "ezrover/ESP32-AI-Agent-Skill",
+      "commit": "2ac9564cb7851535e43c26535dc279b1e33f12c0",
+      "blob": "3aa02ca6ca17ad032444b022bf5b96b15511b142",
+      "path": "references/waveshare/dev-boards/esp32-c5.md",
+      "targets": [
+        "esp32-c5-touch-amoled-1.8",
+        "waveshare esp32-c5-touch-amoled-1.8"
+      ],
+      "topics": [
+        "display",
+        "amoled",
+        "pin",
+        "pins",
+        "gpio",
+        "touch",
+        "lvgl"
+      ],
+      "headings": [
+        "ESP32-C5-Touch-AMOLED-1.8",
+        "Firmware & Pinout Safety Notes"
+      ],
+      "note": "Exact board only; verify PCB revision, schematic and BSP; do not assume all variants share pins."
     }
   ]
 }

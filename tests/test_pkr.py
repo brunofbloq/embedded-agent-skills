@@ -154,6 +154,49 @@ class PKRTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.retrieve(**kwargs)
 
+    def test_esp32_variant_routes_are_isolated(self):
+        routes = pkr.load_routes(SKILLS / "embedded-developer/references/upstream-routes.json")
+        for target, topic, expected in [
+            ("esp32-s3", "gpio psram", "esp32-s3-memory"),
+            ("esp32c3", "adc2", "esp32-c3-adc"),
+            ("esp32-c5", "flash", "esp32-c5-constraints"),
+            ("esp32-c61", "gpio", "esp32-c61-constraints"),
+            ("esp32-h4", "strapping", "esp32-h4-constraints"),
+            ("esp32", "gpio", "esp32-pin-reservations"),
+        ]:
+            with self.subTest(target=target):
+                actual = pkr.select_routes(routes, target, topic, 2)
+                self.assertEqual([r["id"] for r in actual], [expected])
+        self.assertEqual(pkr.select_routes(routes, "esp32-s31", "gpio", 2), [])
+        self.assertEqual(pkr.select_routes(routes, "custom ESP32-S3 board", "gpio", 2), [])
+
+    def test_esp32_sdk_and_display_routes_are_target_and_topic_specific(self):
+        routes = pkr.load_routes(SKILLS / "embedded-developer/references/upstream-routes.json")
+        for target, topic, expected in [
+            ("esp32-s3", "esp-idf migration", "esp32-idf-migration"),
+            ("esp32-c6", "arduino migration", "esp32-arduino-migration"),
+            ("esp32-p4", "lvgl v9.6", "esp32-display-integration"),
+            ("Waveshare ESP32-P4-WIFI6-Touch-LCD-7B", "display", "waveshare-p4-7b"),
+            ("ESP32-C5-Touch-AMOLED-1.8", "touch", "waveshare-c5-amoled"),
+        ]:
+            with self.subTest(target=target, topic=topic):
+                self.assertEqual([r["id"] for r in pkr.select_routes(routes, target, topic, 2)], [expected])
+        for target, topic in [("stm32f411 black pill", "esp-idf migration"),
+                              ("esp32-p4", "lvgl v8"),
+                              ("esp32-p4", "display"),
+                              ("ESP32-P4-WIFI6-Touch-LCD-5", "display")]:
+            self.assertEqual(pkr.select_routes(routes, target, topic, 2), [])
+
+    def test_esp32_architecture_retrieval_is_advisory(self):
+        routes = pkr.load_routes(SKILLS / "embedded-architect/references/upstream-routes.json")
+        match = pkr.select_routes(routes, "generic", "esp32 soc selection", 2)
+        self.assertEqual([r["id"] for r in match], ["esp32-soc-selection"])
+        self.assertEqual(pkr.select_routes(routes, "generic", "soc selection", 2), [])
+        for variant in ["c5", "c61", "h4", "s31"]:
+            match = pkr.select_routes(routes, "esp32-" + variant, "architecture memory", 2)
+            self.assertEqual([r["id"] for r in match], [f"esp32-{variant}-architecture"])
+        self.assertIn("Advisory only", match[0]["note"])
+
     def test_packages_have_identical_helper_and_valid_routes(self):
         import sys
         sys.path.insert(0, str(ROOT / "scripts"))

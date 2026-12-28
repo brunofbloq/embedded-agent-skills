@@ -47,12 +47,21 @@
         "references/esp32/",
         "references/esp32-s3/",
         "references/esp32-c3/",
-        "scripts/validate_pinmap.py"
+        "scripts/validate_pinmap.py",
+        "references/esp32-c5/specs.md",
+        "references/esp32-c61/specs.md",
+        "references/esp32-h4/specs.md",
+        "references/frameworks-and-ecosystem.md",
+        "references/lvgl/v9.6/esp32-integration.md",
+        "references/waveshare/dev-boards/esp32-p4.md",
+        "references/waveshare/dev-boards/esp32-c5.md",
+        "references/esp32-s31/specs.md"
       ],
       "skills": [
-        "embedded-developer"
+        "embedded-developer",
+        "embedded-architect"
       ],
-      "reason": "ESP32-specific pin and boot guardrails"
+      "reason": "ESP32-specific pin and boot guardrails; curated SoC selection, SDK migration and display references"
     },
     {
       "id": "esp32-agent-alt",

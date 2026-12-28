@@ -132,7 +132,7 @@ Example from the repository root:
 python skills/embedded-developer/scripts/retrieve_knowledge.py --target "stm32f411 black pill" --topic "usb clock"
 ```
 
-The V1 pilot covers 30 routes across five existing upstream repositories.
+The V1 pilot covers 45 routes across five existing upstream repositories.
 See [PKR design, usage and benchmarks](maintenance/PKR.md). Upstream
 information supplements, but never overrides, the core skill or exact
 vendor/project documentation.

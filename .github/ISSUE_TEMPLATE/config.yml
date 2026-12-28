@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Upstream source review policy
+    url: https://github.com/brunofbloq/embedded-agent-skills/blob/main/maintenance/UPSTREAM_POLICY.md
+    about: Read the human-review and provenance requirements before proposing upstream changes.

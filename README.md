@@ -1,10 +1,11 @@
 # Embedded Agent Skills
 
-[![Skills](https://img.shields.io/badge/skills-3-0B7285)](skills/)
-[![Format](https://img.shields.io/badge/format-Agent%20Skills-6750A4)](https://agentskills.io/)
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions%20configured-0969DA)](.github/workflows/validate-skills.yml)
-[![Upstream](https://img.shields.io/badge/upstream-16%20sources%20monitored-216E39)](maintenance/sources.json)
-[![LLM](https://img.shields.io/badge/upstream%20PRs-no%20LLM-216E39)](.github/workflows/upstream-review.yml)
+<p align="center">
+  <a href="skills/"><img src="https://img.shields.io/badge/skills-3-0B7285" alt="Skills" /></a>
+  <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/format-Agent%20Skills-6750A4" alt="Format" /></a>
+  <a href=".github/workflows/validate-skills.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions%20configured-0969DA" alt="CI" /></a>
+  <a href="maintenance/sources.json"><img src="https://img.shields.io/badge/upstream-16%20sources%20monitored-216E39" alt="Upstream" /></a>
+</p>
 
 
 
@@ -24,10 +25,10 @@
 ## Skills
 
 | Skill | What it does | Best time to invoke |
-| --- | --- | --- |
-| [`embedded-architect`](skills/embedded-architect/) | Architectural decisions for MCU, RTOS, Linux and heterogeneous systems; formal two-phase review and approval checkpoints | New products/subsystems, system partitioning, interfaces, architectural trade-offs |
-| [`embedded-developer`](skills/embedded-developer/) | Implements and debugs MCU/low-level embedded software, C/C++, HAL, interrupts, drivers, RTOS and BSP components | Write, optimize, review or repair firmware and drivers |
-| [`embedded-qa`](skills/embedded-qa/) | Plans and performs host tests, static analysis, Renode/Robot Framework emulation, HIL and hardware verification | Independent testing, fault injection, acceptance evidence, regressions |
+| :---: | --- | --- |
+| <img src="assets/skills/embedded-architect.gif" alt="Cyberpunk Ptah" width="80" height="80" /><br>[`embedded-architect`](skills/embedded-architect/)<br><sub>(Ptah)</sub> | Architectural decisions for MCU, RTOS, Linux and heterogeneous systems; formal two-phase review and approval checkpoints | New products/subsystems, system partitioning, interfaces, architectural trade-offs |
+| <img src="assets/skills/embedded-developer.gif" alt="Cyberpunk Thoth" width="80" height="80" /><br>[`embedded-developer`](skills/embedded-developer/)<br><sub>(Thoth)</sub> | Implements and debugs MCU/low-level embedded software, C/C++, HAL, interrupts, drivers, RTOS and BSP components | Write, optimize, review or repair firmware and drivers |
+| <img src="assets/skills/embedded-qa.gif" alt="Cyberpunk Anubis" width="80" height="80" /><br>[`embedded-qa`](skills/embedded-qa/)<br><sub>(Anubis)</sub> | Plans and performs host tests, static analysis, Renode/Robot Framework emulation, HIL and hardware verification | Independent testing, fault injection, acceptance evidence, regressions |
 
 The architect chooses review depth: **full two-phase architecture review**, **bounded architecture delta**, or **fast path** for minor fixes. On full reviews it first produces a scored architecture plan (hardware efficiency, complexity, maintainability, real-time, robustness), records **Proceed / Revise / Reject**, and requests **explicit approval** before implementing modules. Phase 2 then follows **interface -> implementation -> actual verification -> checkpoint** for each dependency-ordered module. A bounded batch may continue without repeated pauses only when the user explicitly authorizes it. See [reasoning workflow](skills/embedded-architect/references/reasoning-workflow.md) and [evaluation matrix](skills/embedded-architect/references/architecture-evaluation.md).
 
@@ -49,10 +50,10 @@ Use `--dry-run` to preview paths, `--skill embedded-architect` to install only o
 
 | Agent / product | Project-local destination | User-global destination | Discovery / invocation |
 | --- | --- | --- | --- |
-| **OpenAI Codex CLI / IDE** | `<firmware-repo>/.agents/skills/<name>/` | `~/.agents/skills/<name>/` | Codex discovers skills in those locations; explicitly request `embedded-architect` or select the skill |
-| **Anthropic Claude Code** | `<firmware-repo>/.claude/skills/<name>/` | `~/.claude/skills/<name>/` | Start a new session; invoke `/embedded-architect`, `/embedded-developer` or `/embedded-qa` |
-| **xAI Grok Build CLI** | `<firmware-repo>/.grok/skills/<name>/` | `~/.grok/skills/<name>/` | Invoke `/embedded-architect` etc. in **Grok Build**. This is not an install path for the Grok.com chat UI |
-| **Nous Hermes Agent** | `<firmware-repo>/.hermes/skills/<name>/` | `~/.hermes/skills/<name>/` | Trust the project once, then start a new session and use `/embedded-architect` etc. |
+| <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/codex-color.svg" alt="" width="24" height="24" /> **OpenAI Codex CLI / IDE** | `<firmware-repo>/.agents/skills/<name>/` | `~/.agents/skills/<name>/` | Codex discovers skills in those locations; explicitly request `embedded-architect` or select the skill |
+| <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/claude-color.svg" alt="" width="24" height="24" /> **Anthropic Claude Code** | `<firmware-repo>/.claude/skills/<name>/` | `~/.claude/skills/<name>/` | Start a new session; invoke `/embedded-architect`, `/embedded-developer` or `/embedded-qa` |
+| <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/grok.svg" alt="" width="24" height="24" /> **xAI Grok Build CLI** | `<firmware-repo>/.grok/skills/<name>/` | `~/.grok/skills/<name>/` | Invoke `/embedded-architect` etc. in **Grok Build**. This is not an install path for the Grok.com chat UI |
+| <img src="https://raw.githubusercontent.com/NousResearch/hermes-agent/8b099e156737f13756f6293f6297e4c16e68ea67/assets/icon-master.svg" alt="" width="24" height="24" /> **Nous Hermes Agent** | `<firmware-repo>/.hermes/skills/<name>/` | `~/.hermes/skills/<name>/` | Trust the project once, then start a new session and use `/embedded-architect` etc. |
 
 These are **different agent runtimes**. A skill folder is not automatically installed into every agent merely because another agent can see it. If you want the same project to work in all four tools, run the installer once per `--agent`. To install user-wide instead, use:
 
@@ -104,31 +105,6 @@ Replace `OWNER` with your actual GitHub owner. See the [Hermes skills reference]
 
 Confirm the installed `SKILL.md` frontmatter matches the folder name. If you previously installed `embedded-systems-architect`, `embedded-architecture`, `embedded-firmware` or `embedded-firmware-developer`, uninstall the obsolete copies so two similarly described skills do not compete for activation. In each supported agent, invoke a simple task such as "Review the architecture of this firmware with `embedded-architect` and stop at the architecture approval gate." Skill behavior depends on the agent's filesystem and runtime permissions; installing a skill never installs Renode, compiler toolchains, debug probes or SDKs.
 
-## Publishing and live CI badge
-
-1. Create a GitHub repository, for example `OWNER/embedded-agent-skills`.
-2. Push **the contents** of this repository to its default branch; keep `skills/`, `.github/`, `scripts/`, `maintenance/` and `tests/` at the repository root.
-3. Allow GitHub Actions to create pull requests in **Settings > Actions > General** (subject to organization policies). Workflows already request the required `contents: write` and `pull-requests: write` token permissions.
-4. Run **Actions > Check primary embedded sources > Run workflow** and **Actions > Validate embedded skills > Run workflow** to verify both workflows in your repository.
-5. Once the validation workflow has actually succeeded, replace the static **CI configured** badge above with this live badge, substituting `OWNER`:
-
-```markdown
-[![Validate embedded skills](https://github.com/OWNER/embedded-agent-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/OWNER/embedded-agent-skills/actions/workflows/validate-skills.yml)
-```
-
-Example initial push (from repository root):
-
-```powershell
-git init -b main
-git add .
-git commit -m 'Initial embedded agent skills'
-git remote add origin https://github.com/OWNER/embedded-agent-skills.git
-git push -u origin main
-```
-
-**No remote repository is created by the ZIP.** Replace `OWNER` before running these commands. The bundled `dist/<name>/skill.zip` packages are individual installable skills; the top-level repository ZIP is meant to be extracted and committed, not installed as one skill.
-
-> **CI badge meaning:** GitHub Actions is *configured*, not asserted to have passed on a remote GitHub repository. After publishing, optionally replace it with the live Actions status badge for your actual `OWNER/REPO` (see [Publishing](#publishing-and-live-ci-badge)).
 
 ## Upstream monitoring
 
@@ -213,6 +189,23 @@ python scripts/check_upstream.py --dry-run
 
 All three skills use minimal `SKILL.md` entrypoints and conditional references. QA evidence distinguishes host tests, virtual models, HIL and physical qualification. Validation of file structure and unit tests does **not** establish real target build, emulator availability or on-board verification.
 
+
+## Community and contributing
+
+- [MIT License](LICENSE) — terms for original project material.
+- [Contributing guidelines](CONTRIBUTING.md) — skill changes, validation and pull requests.
+- [Code of Conduct](CODE_OF_CONDUCT.md) — community expectations and reporting.
+- [Issue templates](https://github.com/brunofbloq/embedded-agent-skills/issues/new/choose) — report bugs or propose improvements.
+- [Pull request template](.github/pull_request_template.md) and [upstream review policy](maintenance/UPSTREAM_POLICY.md).
+
+
 ## Provenance and security
 
-The architecture approval process was adapted from the earlier `embedded-systems-architect` skill: evaluated design first, explicit decision/approval, interface-first modules, validated checkpoints. Its platform-specific hardcoded assumptions were replaced by conditional, exact-target checks. The upstream reference list records the inspected original projects, not inherited code execution authority. The repository includes original instructional material but no forced third-party license; choose a suitable license before public release.
+The architecture approval process was adapted from the earlier `embedded-systems-architect` skill: evaluated design first, explicit decision/approval, interface-first modules, validated checkpoints. Its platform-specific hardcoded assumptions were replaced by conditional, exact-target checks. The upstream reference list records the inspected original projects, not inherited code execution authority. Original project material is released under the [MIT License](LICENSE). Third-party materials, including the Contributor Covenant and linked product logos, remain subject to their own terms and attribution requirements; the MIT License does not grant rights to third-party trademarks or relicense upstream material.
+
+## Extras
+
+Related projects worth exploring alongside these skills:
+
+- [lliki](https://github.com/brunofbloq/lliki) — repository-local Markdown knowledge and context management for coding agents.
+- [lliki-graph](https://github.com/brunofbloq/lliki-graph) — terminal graph visualizer for linked Markdown wiki trees.

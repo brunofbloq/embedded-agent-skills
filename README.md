@@ -1,9 +1,11 @@
 # Embedded Agent Skills
 
-[![Skills](https://img.shields.io/badge/skills-3-0B7285)](skills/)
-[![Format](https://img.shields.io/badge/format-Agent%20Skills-6750A4)](https://agentskills.io/)
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions%20configured-0969DA)](.github/workflows/validate-skills.yml)
-[![Upstream](https://img.shields.io/badge/upstream-16%20sources%20monitored-216E39)](maintenance/sources.json)
+<p align="center">
+  <a href="skills/"><img src="https://img.shields.io/badge/skills-3-0B7285" alt="Skills" /></a>
+  <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/format-Agent%20Skills-6750A4" alt="Format" /></a>
+  <a href=".github/workflows/validate-skills.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions%20configured-0969DA" alt="CI" /></a>
+  <a href="maintenance/sources.json"><img src="https://img.shields.io/badge/upstream-16%20sources%20monitored-216E39" alt="Upstream" /></a>
+</p>
 
 
 
@@ -31,10 +33,10 @@
 ## Skills
 
 | Skill | What it does | Best time to invoke |
-| --- | --- | --- |
-| <img src="assets/skills/embedded-architect.webp" alt="Cyberpunk Ptah" width="64" height="64" /> [`embedded-architect`](skills/embedded-architect/) | Architectural decisions for MCU, RTOS, Linux and heterogeneous systems; formal two-phase review and approval checkpoints | New products/subsystems, system partitioning, interfaces, architectural trade-offs |
-| <img src="assets/skills/embedded-developer.webp" alt="Cyberpunk Thoth" width="64" height="64" /> [`embedded-developer`](skills/embedded-developer/) | Implements and debugs MCU/low-level embedded software, C/C++, HAL, interrupts, drivers, RTOS and BSP components | Write, optimize, review or repair firmware and drivers |
-| <img src="assets/skills/embedded-qa.webp" alt="Cyberpunk Anubis" width="64" height="64" /> [`embedded-qa`](skills/embedded-qa/) | Plans and performs host tests, static analysis, Renode/Robot Framework emulation, HIL and hardware verification | Independent testing, fault injection, acceptance evidence, regressions |
+| :---: | --- | --- |
+| <img src="assets/skills/embedded-architect.webp" alt="Cyberpunk Ptah" width="80" height="80" /><br>[`embedded-architect`](skills/embedded-architect/)<br><sub>Ptah</sub> | Architectural decisions for MCU, RTOS, Linux and heterogeneous systems; formal two-phase review and approval checkpoints | New products/subsystems, system partitioning, interfaces, architectural trade-offs |
+| <img src="assets/skills/embedded-developer.webp" alt="Cyberpunk Thoth" width="80" height="80" /><br>[`embedded-developer`](skills/embedded-developer/)<br><sub>Thoth</sub> | Implements and debugs MCU/low-level embedded software, C/C++, HAL, interrupts, drivers, RTOS and BSP components | Write, optimize, review or repair firmware and drivers |
+| <img src="assets/skills/embedded-qa.webp" alt="Cyberpunk Anubis" width="80" height="80" /><br>[`embedded-qa`](skills/embedded-qa/)<br><sub>Anubis</sub> | Plans and performs host tests, static analysis, Renode/Robot Framework emulation, HIL and hardware verification | Independent testing, fault injection, acceptance evidence, regressions |
 
 The architect chooses review depth: **full two-phase architecture review**, **bounded architecture delta**, or **fast path** for minor fixes. On full reviews it first produces a scored architecture plan (hardware efficiency, complexity, maintainability, real-time, robustness), records **Proceed / Revise / Reject**, and requests **explicit approval** before implementing modules. Phase 2 then follows **interface -> implementation -> actual verification -> checkpoint** for each dependency-ordered module. A bounded batch may continue without repeated pauses only when the user explicitly authorizes it. See [reasoning workflow](skills/embedded-architect/references/reasoning-workflow.md) and [evaluation matrix](skills/embedded-architect/references/architecture-evaluation.md).
 

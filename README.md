@@ -22,21 +22,13 @@
 **Portable, lean, engineering-focused agent skills for embedded development.** Architecture decision-making, implementation and independent verification are separate capabilities. Supports bare-metal MCU, RTOS, embedded Linux and heterogeneous systems, with on-demand references rather than unnecessary baseline prompt tokens.
 
 
-## Community and contributing
-
-- [MIT License](LICENSE) — terms for original project material.
-- [Contributing guidelines](CONTRIBUTING.md) — skill changes, validation and pull requests.
-- [Code of Conduct](CODE_OF_CONDUCT.md) — community expectations and reporting.
-- [Issue templates](https://github.com/brunofbloq/embedded-agent-skills/issues/new/choose) — report bugs or propose improvements.
-- [Pull request template](.github/pull_request_template.md) and [upstream review policy](maintenance/UPSTREAM_POLICY.md).
-
 ## Skills
 
 | Skill | What it does | Best time to invoke |
 | :---: | --- | --- |
-| <img src="assets/skills/embedded-architect.webp" alt="Cyberpunk Ptah" width="80" height="80" /><br>[`embedded-architect`](skills/embedded-architect/)<br><sub>Ptah</sub> | Architectural decisions for MCU, RTOS, Linux and heterogeneous systems; formal two-phase review and approval checkpoints | New products/subsystems, system partitioning, interfaces, architectural trade-offs |
-| <img src="assets/skills/embedded-developer.webp" alt="Cyberpunk Thoth" width="80" height="80" /><br>[`embedded-developer`](skills/embedded-developer/)<br><sub>Thoth</sub> | Implements and debugs MCU/low-level embedded software, C/C++, HAL, interrupts, drivers, RTOS and BSP components | Write, optimize, review or repair firmware and drivers |
-| <img src="assets/skills/embedded-qa.webp" alt="Cyberpunk Anubis" width="80" height="80" /><br>[`embedded-qa`](skills/embedded-qa/)<br><sub>Anubis</sub> | Plans and performs host tests, static analysis, Renode/Robot Framework emulation, HIL and hardware verification | Independent testing, fault injection, acceptance evidence, regressions |
+| <img src="assets/skills/embedded-architect.webp" alt="Cyberpunk Ptah" width="80" height="80" /><br>[`embedded-architect`](skills/embedded-architect/)<br><sub>(Ptah)</sub> | Architectural decisions for MCU, RTOS, Linux and heterogeneous systems; formal two-phase review and approval checkpoints | New products/subsystems, system partitioning, interfaces, architectural trade-offs |
+| <img src="assets/skills/embedded-developer.webp" alt="Cyberpunk Thoth" width="80" height="80" /><br>[`embedded-developer`](skills/embedded-developer/)<br><sub>(Thoth)</sub> | Implements and debugs MCU/low-level embedded software, C/C++, HAL, interrupts, drivers, RTOS and BSP components | Write, optimize, review or repair firmware and drivers |
+| <img src="assets/skills/embedded-qa.webp" alt="Cyberpunk Anubis" width="80" height="80" /><br>[`embedded-qa`](skills/embedded-qa/)<br><sub>(Anubis)</sub> | Plans and performs host tests, static analysis, Renode/Robot Framework emulation, HIL and hardware verification | Independent testing, fault injection, acceptance evidence, regressions |
 
 The architect chooses review depth: **full two-phase architecture review**, **bounded architecture delta**, or **fast path** for minor fixes. On full reviews it first produces a scored architecture plan (hardware efficiency, complexity, maintainability, real-time, robustness), records **Proceed / Revise / Reject**, and requests **explicit approval** before implementing modules. Phase 2 then follows **interface -> implementation -> actual verification -> checkpoint** for each dependency-ordered module. A bounded batch may continue without repeated pauses only when the user explicitly authorizes it. See [reasoning workflow](skills/embedded-architect/references/reasoning-workflow.md) and [evaluation matrix](skills/embedded-architect/references/architecture-evaluation.md).
 
@@ -113,31 +105,6 @@ Replace `OWNER` with your actual GitHub owner. See the [Hermes skills reference]
 
 Confirm the installed `SKILL.md` frontmatter matches the folder name. If you previously installed `embedded-systems-architect`, `embedded-architecture`, `embedded-firmware` or `embedded-firmware-developer`, uninstall the obsolete copies so two similarly described skills do not compete for activation. In each supported agent, invoke a simple task such as "Review the architecture of this firmware with `embedded-architect` and stop at the architecture approval gate." Skill behavior depends on the agent's filesystem and runtime permissions; installing a skill never installs Renode, compiler toolchains, debug probes or SDKs.
 
-## Publishing and live CI badge
-
-1. Create a GitHub repository, for example `OWNER/embedded-agent-skills`.
-2. Push **the contents** of this repository to its default branch; keep `skills/`, `.github/`, `scripts/`, `maintenance/` and `tests/` at the repository root.
-3. Allow GitHub Actions to create pull requests in **Settings > Actions > General** (subject to organization policies). Workflows already request the required `contents: write` and `pull-requests: write` token permissions.
-4. Run **Actions > Check primary embedded sources > Run workflow** and **Actions > Validate embedded skills > Run workflow** to verify both workflows in your repository.
-5. Once the validation workflow has actually succeeded, replace the static **CI configured** badge above with this live badge, substituting `OWNER`:
-
-```markdown
-[![Validate embedded skills](https://github.com/OWNER/embedded-agent-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/OWNER/embedded-agent-skills/actions/workflows/validate-skills.yml)
-```
-
-Example initial push (from repository root):
-
-```powershell
-git init -b main
-git add .
-git commit -m 'Initial embedded agent skills'
-git remote add origin https://github.com/OWNER/embedded-agent-skills.git
-git push -u origin main
-```
-
-**No remote repository is created by the ZIP.** Replace `OWNER` before running these commands. The bundled `dist/<name>/skill.zip` packages are individual installable skills; the top-level repository ZIP is meant to be extracted and committed, not installed as one skill.
-
-> **CI badge meaning:** GitHub Actions is *configured*, not asserted to have passed on a remote GitHub repository. After publishing, optionally replace it with the live Actions status badge for your actual `OWNER/REPO` (see [Publishing](#publishing-and-live-ci-badge)).
 
 ## Upstream monitoring
 
@@ -221,6 +188,16 @@ python scripts/check_upstream.py --dry-run
 ```
 
 All three skills use minimal `SKILL.md` entrypoints and conditional references. QA evidence distinguishes host tests, virtual models, HIL and physical qualification. Validation of file structure and unit tests does **not** establish real target build, emulator availability or on-board verification.
+
+
+## Community and contributing
+
+- [MIT License](LICENSE) — terms for original project material.
+- [Contributing guidelines](CONTRIBUTING.md) — skill changes, validation and pull requests.
+- [Code of Conduct](CODE_OF_CONDUCT.md) — community expectations and reporting.
+- [Issue templates](https://github.com/brunofbloq/embedded-agent-skills/issues/new/choose) — report bugs or propose improvements.
+- [Pull request template](.github/pull_request_template.md) and [upstream review policy](maintenance/UPSTREAM_POLICY.md).
+
 
 ## Provenance and security
 

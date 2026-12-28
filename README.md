@@ -32,9 +32,9 @@
 
 | Skill | What it does | Best time to invoke |
 | --- | --- | --- |
-| [`embedded-architect`](skills/embedded-architect/) | Architectural decisions for MCU, RTOS, Linux and heterogeneous systems; formal two-phase review and approval checkpoints | New products/subsystems, system partitioning, interfaces, architectural trade-offs |
-| [`embedded-developer`](skills/embedded-developer/) | Implements and debugs MCU/low-level embedded software, C/C++, HAL, interrupts, drivers, RTOS and BSP components | Write, optimize, review or repair firmware and drivers |
-| [`embedded-qa`](skills/embedded-qa/) | Plans and performs host tests, static analysis, Renode/Robot Framework emulation, HIL and hardware verification | Independent testing, fault injection, acceptance evidence, regressions |
+| <img src="assets/skills/embedded-architect.webp" alt="Cyberpunk Ptah" width="64" height="64" /> [`embedded-architect`](skills/embedded-architect/) | Architectural decisions for MCU, RTOS, Linux and heterogeneous systems; formal two-phase review and approval checkpoints | New products/subsystems, system partitioning, interfaces, architectural trade-offs |
+| <img src="assets/skills/embedded-developer.webp" alt="Cyberpunk Thoth" width="64" height="64" /> [`embedded-developer`](skills/embedded-developer/) | Implements and debugs MCU/low-level embedded software, C/C++, HAL, interrupts, drivers, RTOS and BSP components | Write, optimize, review or repair firmware and drivers |
+| <img src="assets/skills/embedded-qa.webp" alt="Cyberpunk Anubis" width="64" height="64" /> [`embedded-qa`](skills/embedded-qa/) | Plans and performs host tests, static analysis, Renode/Robot Framework emulation, HIL and hardware verification | Independent testing, fault injection, acceptance evidence, regressions |
 
 The architect chooses review depth: **full two-phase architecture review**, **bounded architecture delta**, or **fast path** for minor fixes. On full reviews it first produces a scored architecture plan (hardware efficiency, complexity, maintainability, real-time, robustness), records **Proceed / Revise / Reject**, and requests **explicit approval** before implementing modules. Phase 2 then follows **interface -> implementation -> actual verification -> checkpoint** for each dependency-ordered module. A bounded batch may continue without repeated pauses only when the user explicitly authorizes it. See [reasoning workflow](skills/embedded-architect/references/reasoning-workflow.md) and [evaluation matrix](skills/embedded-architect/references/architecture-evaluation.md).
 
